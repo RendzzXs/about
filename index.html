@@ -1,0 +1,705 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070b16">
+<title>About Me?</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+:root{
+ --bg:#070b16;
+ --panel:rgba(16,24,43,.78);
+ --line:rgba(255,255,255,.09);
+ --text:#f4f7ff;
+ --muted:#8f9bb4;
+ --blue:#38bdf8;
+ --cyan:#22d3ee;
+ --purple:#a78bfa;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:85px}
+body{
+ background:var(--bg);color:var(--text);
+ font-family:Inter,sans-serif;overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+#progress{
+ position:fixed;top:0;left:0;height:3px;width:0;
+ background:linear-gradient(90deg,var(--blue),var(--purple));
+ z-index:9999;box-shadow:0 0 15px var(--blue);
+}
+#loader{
+ position:fixed;inset:0;background:#070b16;
+ display:flex;align-items:center;justify-content:center;
+ flex-direction:column;gap:20px;z-index:9998;
+ transition:.6s;
+}
+.loader-logo{font-size:27px;font-weight:900;letter-spacing:3px}
+.loader-logo span{color:var(--cyan)}
+.loader-bar{width:150px;height:3px;background:#202b40;border-radius:10px;overflow:hidden}
+.loader-bar:after{
+ content:"";display:block;height:100%;width:40%;
+ background:var(--cyan);animation:loading 1s infinite ease-in-out;
+}
+@keyframes loading{from{transform:translateX(-100%)}to{transform:translateX(400%)}}
+#particles{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.ambient{
+ position:fixed;border-radius:50%;filter:blur(110px);
+ opacity:.13;z-index:-2;pointer-events:none;
+}
+.ambient.one{width:400px;height:400px;background:#087bff;top:-150px;left:-150px}
+.ambient.two{width:350px;height:350px;background:#783cff;right:-150px;top:45%}
+.ambient.three{width:300px;height:300px;background:#00d9ff;bottom:-150px;left:20%}
+.container{width:min(1120px,91%);margin:auto}
+
+/* NAV */
+nav{
+ position:fixed;top:0;left:0;width:100%;z-index:100;
+ background:rgba(7,11,22,.76);
+ border-bottom:1px solid var(--line);
+ backdrop-filter:blur(22px);
+}
+.nav-inner{height:76px;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:19px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--cyan)}
+.nav-links{display:flex;gap:29px}
+.nav-links a{font-size:11px;color:var(--muted);transition:.3s}
+.nav-links a:hover{color:var(--cyan)}
+.nav-actions{display:flex;align-items:center;gap:13px}
+.nav-status{font-size:10px;color:#42e6a0;display:flex;gap:8px;align-items:center}
+.live-dot{width:7px;height:7px;background:#42e6a0;border-radius:50%;box-shadow:0 0 12px #42e6a0}
+.menu{display:none;background:none;border:0;color:white;cursor:pointer}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;padding:130px 0 75px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:60px}
+.eyebrow{
+ display:inline-flex;align-items:center;gap:10px;
+ border:1px solid #38bdf830;background:#38bdf80c;
+ color:var(--cyan);padding:10px 15px;border-radius:50px;
+ font-size:10px;font-weight:700;letter-spacing:1px;
+}
+.hero h1{
+ font-size:clamp(39px,6vw,72px);
+ font-weight:900;line-height:1.08;
+ letter-spacing:-3px;margin-top:25px;
+}
+.gradient{
+ background:linear-gradient(100deg,#38bdf8,#818cf8,#c084fc);
+ -webkit-background-clip:text;color:transparent;
+ background-size:200% auto;
+ animation:gradient 5s linear infinite;
+}
+@keyframes gradient{to{background-position:200% center}}
+.hero-description{
+ color:var(--muted);font-size:14px;
+ line-height:2;margin:24px 0;max-width:530px;
+}
+.typing{color:var(--cyan);font-weight:700}
+.cursor{animation:blink .7s infinite}
+@keyframes blink{50%{opacity:0}}
+.hero-buttons{display:flex;gap:13px;flex-wrap:wrap}
+.btn{
+ padding:14px 20px;border-radius:12px;
+ display:inline-flex;align-items:center;gap:9px;
+ font-size:11px;font-weight:800;transition:.3s;
+}
+.btn:hover{transform:translateY(-5px)}
+.primary{
+ background:linear-gradient(110deg,#168fdb,#7165ec);
+ box-shadow:0 8px 30px #278dff35;
+}
+.secondary{border:1px solid var(--line);background:var(--panel)}
+.btn i{width:16px;height:16px}
+
+/* PHOTO */
+.photo-area{position:relative;display:flex;justify-content:center;align-items:center}
+.orbit{
+ position:absolute;width:380px;height:380px;
+ border:1px dashed #38bdf84d;border-radius:50%;
+ animation:orbit 25s linear infinite;
+}
+.orbit:before,.orbit:after{
+ content:"";position:absolute;width:11px;height:11px;
+ background:var(--cyan);border-radius:50%;
+ box-shadow:0 0 20px var(--cyan);
+}
+.orbit:before{top:35px;left:65px}
+.orbit:after{bottom:55px;right:35px;background:var(--purple)}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.photo-card{
+ position:relative;width:310px;padding:12px;
+ border-radius:28px;
+ background:linear-gradient(145deg,#263e60,#121a2c);
+ border:1px solid #60caff50;
+ box-shadow:0 30px 100px #0008,0 0 50px #258dff22;
+ animation:float 5s ease-in-out infinite;
+ z-index:2;
+}
+@keyframes float{50%{transform:translateY(-13px)}}
+.photo-card img{
+ width:100%;height:365px;object-fit:cover;
+ border-radius:19px;display:block;
+}
+.photo-caption{
+ display:flex;justify-content:space-between;
+ align-items:center;padding:17px 7px 7px;
+}
+.photo-caption strong{font-size:13px}
+.photo-caption small{color:var(--cyan);font-size:9px}
+.float-box{
+ position:absolute;z-index:3;
+ background:rgba(15,24,43,.94);
+ border:1px solid var(--line);
+ backdrop-filter:blur(15px);
+ padding:13px 16px;border-radius:14px;
+ font-size:10px;box-shadow:0 15px 40px #0008;
+}
+.float-box i{width:16px;vertical-align:middle;color:var(--cyan);margin-right:6px}
+.fb1{top:55px;left:-12px}
+.fb2{bottom:60px;right:-12px}
+
+/* GENERAL */
+section{padding:100px 0}
+.heading{text-align:center;margin-bottom:48px}
+.heading small{color:var(--cyan);font-size:10px;font-weight:800;letter-spacing:3px}
+.heading h2{font-size:34px;font-weight:900;margin-top:13px}
+.heading p{font-size:12px;color:var(--muted);margin-top:12px;line-height:1.8}
+.card{
+ background:var(--panel);border:1px solid var(--line);
+ border-radius:20px;padding:25px;
+ backdrop-filter:blur(15px);
+ transition:.35s;
+}
+.card:hover{
+ transform:translateY(-7px);
+ border-color:#38bdf85c;
+ box-shadow:0 20px 45px #0004,0 0 30px #38bdf80b;
+}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.about h3{font-size:20px;margin-bottom:17px}
+.about p{font-size:12px;line-height:2.1;color:var(--muted)}
+.bio{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.bio-item{display:flex;gap:12px;align-items:center}
+.bio-icon{
+ width:40px;height:40px;flex-shrink:0;
+ display:grid;place-items:center;
+ border-radius:12px;background:#38bdf814;color:var(--cyan);
+}
+.bio-icon i{width:18px}
+.bio-item small{font-size:9px;color:var(--muted);display:block;margin-bottom:5px}
+.bio-item strong{font-size:11px}
+
+/* SKILLS */
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.skill{text-align:center}
+.skill .icon{
+ width:54px;height:54px;margin:auto;
+ border-radius:16px;background:#38bdf814;
+ display:grid;place-items:center;color:var(--cyan);
+}
+.skill .icon i{width:25px;height:25px}
+.skill h3{font-size:12px;margin-top:17px}
+.skill p{font-size:10px;color:var(--muted);margin-top:7px}
+
+/* ECOSYSTEM */
+.ecosystem{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+}
+.provider{position:relative;overflow:hidden}
+.provider:after{
+ content:"";position:absolute;width:120px;height:120px;
+ border-radius:50%;background:#38bdf8;
+ filter:blur(90px);opacity:.15;right:-30px;top:-30px;
+}
+.provider-top{display:flex;justify-content:space-between;align-items:center}
+.provider-logo{
+ width:52px;height:52px;border-radius:15px;
+ display:grid;place-items:center;
+ background:#ffffff0c;border:1px solid var(--line);
+}
+.provider-logo i{width:28px;height:28px}
+.provider h3{font-size:16px;margin-top:22px}
+.provider p{font-size:11px;line-height:1.9;color:var(--muted);margin-top:10px}
+.tag{
+ display:inline-block;margin-top:18px;
+ padding:7px 10px;border-radius:7px;
+ background:#38bdf812;color:var(--cyan);font-size:9px;
+ font-weight:700;
+}
+
+/* JOURNEY */
+.timeline{max-width:700px;margin:auto}
+.timeline-item{
+ display:grid;grid-template-columns:30px 1fr;
+ gap:18px;margin-bottom:25px;
+}
+.timeline-line{position:relative;display:flex;justify-content:center}
+.timeline-line:before{content:"";position:absolute;top:12px;bottom:-38px;width:1px;background:#38bdf84d}
+.timeline-dot{
+ width:12px;height:12px;border-radius:50%;
+ background:var(--cyan);box-shadow:0 0 15px var(--cyan);
+ position:relative;z-index:2;margin-top:7px;
+}
+.timeline-content h3{font-size:13px}
+.timeline-content small{font-size:10px;color:var(--cyan);display:block;margin:7px 0}
+.timeline-content p{font-size:11px;line-height:1.8;color:var(--muted)}
+
+/* VALUES */
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.value i{color:var(--purple);width:26px;height:26px}
+.value h3{font-size:13px;margin:15px 0 9px}
+.value p{font-size:10px;color:var(--muted);line-height:1.9}
+
+/* CONTACT */
+.contact-box{
+ max-width:760px;margin:auto;text-align:center;
+ padding:50px 25px;border-radius:26px;
+ border:1px solid #38bdf84c;
+ background:linear-gradient(135deg,#14233d,#16152d);
+ box-shadow:0 25px 80px #0004;
+}
+.contact-box h2{font-size:29px;margin:17px 0}
+.contact-box p{font-size:12px;line-height:2;color:var(--muted);margin-bottom:25px}
+.socials{display:flex;justify-content:center;gap:12px;margin-top:28px}
+.socials a{
+ width:45px;height:45px;display:grid;place-items:center;
+ border:1px solid var(--line);border-radius:13px;transition:.3s;
+}
+.socials a:hover{color:var(--cyan);background:#38bdf818;transform:translateY(-5px)}
+footer{
+ border-top:1px solid var(--line);padding:30px 0;
+ text-align:center;color:var(--muted);font-size:10px;
+}
+footer strong{color:white}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(35px);transition:all .8s cubic-bezier(.2,.7,.2,1)}
+.reveal.show{opacity:1;transform:translateY(0)}
+@media(max-width:800px){
+ .nav-links{
+  display:none;position:absolute;top:76px;left:0;width:100%;
+  padding:25px 5%;background:#0b1120;
+  border-bottom:1px solid var(--line);
+  flex-direction:column;gap:23px;
+ }
+ .nav-links.active{display:flex}
+ .menu{display:block}
+ .nav-status{display:none}
+ .hero-grid{grid-template-columns:1fr;gap:65px}
+ .hero-content{text-align:center}
+ .hero-description{margin:22px auto}
+ .hero-buttons{justify-content:center}
+ .photo-area{margin:auto;width:90%}
+ .orbit{width:320px;height:320px}
+ .photo-card{width:270px}
+ .photo-card img{height:330px}
+ .about-grid{grid-template-columns:1fr}
+ .skills{grid-template-columns:repeat(2,1fr)}
+ .ecosystem{grid-template-columns:1fr}
+ .values{grid-template-columns:1fr}
+ section{padding:75px 0}
+}
+@media(max-width:400px){
+ .bio{grid-template-columns:1fr}
+ .hero h1{font-size:39px}
+ .float-box{font-size:9px;padding:10px}
+ .orbit{width:290px;height:290px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+
+<body>
+
+<div id="progress"></div>
+<div id="loader">
+ <div class="loader-logo">FITAN<span>.</span></div>
+ <div class="loader-bar"></div>
+ <small style="color:#8995aa;font-size:10px;letter-spacing:2px">INITIALIZING PORTFOLIO...</small>
+</div>
+
+<canvas id="particles"></canvas>
+<div class="ambient one"></div>
+<div class="ambient two"></div>
+<div class="ambient three"></div>
+
+<nav>
+ <div class="container nav-inner">
+  <a href="#home" class="logo">FITAN<span>.</span></a>
+  <div class="nav-links" id="navLinks">
+   <a href="#home">HOME</a>
+   <a href="#about">ABOUT</a>
+   <a href="#skills">SKILLS</a>
+   <a href="#ecosystem">ECOSYSTEM</a>
+   <a href="#journey">JOURNEY</a>
+   <a href="#contact">CONTACT</a>
+  </div>
+  <div class="nav-actions">
+   <div class="nav-status"><span class="live-dot"></span> DIGITAL PORTFOLIO</div>
+   <button class="menu" id="menuBtn" aria-label="Toggle navigation">
+    <i data-lucide="menu"></i>
+   </button>
+  </div>
+ </div>
+</nav>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="home">
+ <div class="container hero-grid">
+  <div class="hero-content reveal">
+   <div class="eyebrow">
+    <i data-lucide="sparkles"></i>
+    WELCOME TO MY DIGITAL WORLD
+   </div>
+   <h1>BUILDING<br>MY <span class="gradient">DIGITAL</span><br>JOURNEY.</h1>
+   <p class="hero-description">
+    Hello, I'm <strong>Fitan Renda Lova</strong>.
+    A curious mind exploring
+    <span class="typing" id="typing"></span><span class="cursor">|</span>
+    and continuously learning new things to build a better future.
+   </p>
+   <div class="hero-buttons">
+    <a href="#about" class="btn primary"><i data-lucide="user"></i> Explore Profile</a>
+    <a href="#contact" class="btn secondary"><i data-lucide="arrow-up-right"></i> Let's Connect</a>
+   </div>
+  </div>
+
+  <div class="photo-area reveal">
+   <div class="orbit"></div>
+   <div class="float-box fb1"><i data-lucide="code-2"></i> CREATIVE MIND</div>
+   <div class="photo-card">
+    <img src="https://files.catbox.moe/lbve4j.jpg" alt="Fitan Renda Lova">
+    <div class="photo-caption">
+     <strong>FITAN RENDA LOVA</strong>
+     <small>PERSONAL PROFILE</small>
+    </div>
+   </div>
+   <div class="float-box fb2"><i data-lucide="rocket"></i> KEEP MOVING FORWARD</div>
+  </div>
+ </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+ <div class="container">
+  <div class="heading reveal">
+   <small>01 / INTRODUCTION</small>
+   <h2>About Me</h2>
+   <p>Discover the person behind this digital portfolio.</p>
+  </div>
+  <div class="about-grid">
+   <div class="card about reveal">
+    <h3>More Than Just A Name.</h3>
+    <p>
+     Saya Fitan Renda Lova, seseorang yang memiliki ketertarikan
+     terhadap dunia teknologi, komputer, dan kreativitas digital.
+     Saya senang mengeksplorasi berbagai teknologi, membangun
+     proyek, dan mempelajari hal baru.
+     <br><br>
+     Saya percaya bahwa kesuksesan bukan hanya tentang seberapa
+     cepat seseorang mencapai tujuan, tetapi juga tentang
+     konsistensi dalam belajar dan berkembang.
+     <br><br>
+     My journey is still growing.
+    </p>
+   </div>
+   <div class="card bio reveal">
+    <div class="bio-item"><div class="bio-icon"><i data-lucide="user-round"></i></div><div><small>FULL NAME</small><strong>Fitan Renda Lova</strong></div></div>
+    <div class="bio-item"><div class="bio-icon"><i data-lucide="calendar"></i></div><div><small>BIRTH DATE</small><strong>17 July 2008</strong></div></div>
+    <div class="bio-item"><div class="bio-icon"><i data-lucide="cake"></i></div><div><small>AGE</small><strong>18 Years Old</strong></div></div>
+    <div class="bio-item"><div class="bio-icon"><i data-lucide="map-pin"></i></div><div><small>COUNTRY</small><strong>Indonesia</strong></div></div>
+    <div class="bio-item"><div class="bio-icon"><i data-lucide="laptop"></i></div><div><small>INTEREST</small><strong>Technology</strong></div></div>
+    <div class="bio-item"><div class="bio-icon"><i data-lucide="activity"></i></div><div><small>MINDSET</small><strong>Never Stop Learning</strong></div></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+ <div class="container">
+  <div class="heading reveal">
+   <small>02 / TECHNOLOGY</small>
+   <h2>Tech Stack & Skills</h2>
+   <p>Technologies I explore and work with.</p>
+  </div>
+  <div class="skills">
+   <div class="card skill reveal"><div class="icon"><i data-lucide="code"></i></div><h3>HTML & CSS</h3><p>Web Interface</p></div>
+   <div class="card skill reveal"><div class="icon"><i data-lucide="braces"></i></div><h3>JavaScript</h3><p>Programming</p></div>
+   <div class="card skill reveal"><div class="icon"><i data-lucide="server"></i></div><h3>Node.js</h3><p>Backend Development</p></div>
+   <div class="card skill reveal"><div class="icon"><i data-lucide="terminal"></i></div><h3>Linux</h3><p>Command Line</p></div>
+   <div class="card skill reveal"><div class="icon"><i data-lucide="cloud"></i></div><h3>Cloud Computing</h3><p>Cloud Technology</p></div>
+   <div class="card skill reveal"><div class="icon"><i data-lucide="database"></i></div><h3>Database</h3><p>Data Management</p></div>
+   <div class="card skill reveal"><div class="icon"><i data-lucide="globe"></i></div><h3>Web Design</h3><p>UI / UX Exploration</p></div>
+   <div class="card skill reveal"><div class="icon"><i data-lucide="git-branch"></i></div><h3>Git</h3><p>Version Control</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- ECOSYSTEM -->
+<section id="ecosystem">
+ <div class="container">
+  <div class="heading reveal">
+   <small>03 / DIGITAL ECOSYSTEM</small>
+   <h2>Platforms & Ecosystem</h2>
+   <p>Technology platforms I use, explore, and learn from.</p>
+  </div>
+  <div class="ecosystem">
+   <div class="card provider reveal">
+    <div class="provider-top">
+     <div class="provider-logo"><i data-lucide="cloud"></i></div>
+     <i data-lucide="external-link" style="color:var(--muted)"></i>
+    </div>
+    <h3>DigitalOcean</h3>
+    <p>Cloud infrastructure and VPS environments for hosting applications, websites, and server projects.</p>
+    <span class="tag">CLOUD INFRASTRUCTURE</span>
+    <div style="margin-top:18px;font-size:10px;color:var(--cyan)">digitalocean.com ↗</div>
+   </div>
+   <div class="card provider reveal">
+    <div class="provider-top">
+     <div class="provider-logo"><i data-lucide="github"></i></div>
+     <i data-lucide="external-link" style="color:var(--muted)"></i>
+    </div>
+    <h3>GitHub</h3>
+    <p>Code repositories, project management, collaboration, and version control for development.</p>
+    <span class="tag">DEVELOPMENT PLATFORM</span>
+    <div style="margin-top:18px;font-size:10px;color:var(--cyan)">github.com ↗</div>
+   </div>
+   <div class="card provider reveal">
+    <div class="provider-top">
+     <div class="provider-logo"><i data-lucide="server"></i></div>
+     <i data-lucide="external-link" style="color:var(--muted)"></i>
+    </div>
+    <h3>Linode</h3>
+    <p>Cloud hosting and virtual server technology for exploring infrastructure and deployment.</p>
+    <span class="tag">CLOUD HOSTING</span>
+    <div style="margin-top:18px;font-size:10px;color:var(--cyan)">linode.com ↗</div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- JOURNEY -->
+<section id="journey">
+ <div class="container">
+  <div class="heading reveal">
+   <small>04 / MY PROGRESS</small>
+   <h2>My Digital Journey</h2>
+   <p>Every project begins with curiosity and learning.</p>
+  </div>
+  <div class="timeline">
+   <div class="timeline-item reveal">
+    <div class="timeline-line"><span class="timeline-dot"></span></div>
+    <div class="card timeline-content">
+     <h3>Discovering Technology</h3>
+     <small>THE BEGINNING</small>
+     <p>Mulai mengenal komputer, perangkat digital, dan dunia teknologi.</p>
+    </div>
+   </div>
+   <div class="timeline-item reveal">
+    <div class="timeline-line"><span class="timeline-dot"></span></div>
+    <div class="card timeline-content">
+     <h3>Learning Web Development</h3>
+     <small>DEVELOPMENT</small>
+     <p>Mengeksplorasi HTML, CSS, JavaScript, dan membangun website sendiri.</p>
+    </div>
+   </div>
+   <div class="timeline-item reveal">
+    <div class="timeline-line"><span class="timeline-dot"></span></div>
+    <div class="card timeline-content">
+     <h3>Exploring VPS & Cloud</h3>
+     <small>INFRASTRUCTURE</small>
+     <p>Mempelajari Linux, Node.js, VPS, hosting, dan pengelolaan server.</p>
+    </div>
+   </div>
+   <div class="timeline-item reveal">
+    <div class="timeline-line"><span class="timeline-dot"></span></div>
+    <div class="card timeline-content">
+     <h3>Building The Future</h3>
+     <small>ONGOING</small>
+     <p>Terus mengembangkan proyek, meningkatkan kemampuan, dan menciptakan sesuatu yang bermanfaat.</p>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- VALUES -->
+<section>
+ <div class="container">
+  <div class="heading reveal">
+   <small>05 / PERSONAL VALUES</small>
+   <h2>My Principles</h2>
+   <p>Values that guide my journey.</p>
+  </div>
+  <div class="values">
+   <div class="card value reveal"><i data-lucide="book-open"></i><h3>Never Stop Learning</h3><p>Pengetahuan selalu berkembang. Selalu ada hal baru untuk dipelajari.</p></div>
+   <div class="card value reveal"><i data-lucide="target"></i><h3>Stay Consistent</h3><p>Langkah kecil yang dilakukan secara konsisten membawa perubahan.</p></div>
+   <div class="card value reveal"><i data-lucide="lightbulb"></i><h3>Think Different</h3><p>Berani mengeksplorasi ide dan menemukan solusi kreatif.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+ <div class="container">
+  <div class="contact-box reveal">
+   <div class="eyebrow"><i data-lucide="radio"></i> CONNECTION ESTABLISHED</div>
+   <h2>Let's Connect & Create.</h2>
+   <p>Thanks for visiting my digital portfolio.<br>
+   Every great journey starts with a single step.</p>
+   <a href="mailto:rendzzv@email.com" class="btn primary"><i data-lucide="mail"></i> Contact Me</a>
+   <div class="socials">
+    <a href="https://github.com/" target="_blank" rel="noopener" aria-label="GitHub"><i data-lucide="github"></i></a>
+    <a href="https://instagram.com/rendzz_046" target="_blank" rel="noopener" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+    <a href="Whatsapp:wa.me/6283834044217" aria-label="Email"><i data-lucide="mail"></i></a>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container">
+  © 2026 <strong>FITAN RENDA LOVA</strong> · PERSONAL DIGITAL PORTFOLIO
+  <br><br>
+  Designed & developed with passion.
+ </div>
+</footer>
+
+<script>
+/* ICONS */
+lucide.createIcons();
+
+/* LOADER */
+window.addEventListener("load",()=>{
+ setTimeout(()=>{
+  const loader=document.getElementById("loader");
+  loader.style.opacity="0";
+  setTimeout(()=>loader.remove(),650);
+ },500);
+});
+
+/* MOBILE NAV */
+const menuBtn=document.getElementById("menuBtn");
+const navLinks=document.getElementById("navLinks");
+
+menuBtn.addEventListener("click",()=>{
+ navLinks.classList.toggle("active");
+ menuBtn.innerHTML=navLinks.classList.contains("active")
+ ? '<i data-lucide="x"></i>'
+ : '<i data-lucide="menu"></i>';
+ lucide.createIcons();
+});
+document.querySelectorAll(".nav-links a").forEach(a=>{
+ a.addEventListener("click",()=>{
+  navLinks.classList.remove("active");
+  menuBtn.innerHTML='<i data-lucide="menu"></i>';
+  lucide.createIcons();
+ });
+});
+
+/* TYPING EFFECT */
+const words=["Web Development.","Cloud Computing.","Server Management.","Creative Technology."];
+let wordIndex=0,charIndex=0,deleting=false;
+const typing=document.getElementById("typing");
+function typeEffect(){
+ const word=words[wordIndex];
+ typing.textContent=word.substring(0,charIndex);
+ if(!deleting){
+  charIndex++;
+  if(charIndex>word.length){
+   deleting=true;
+   setTimeout(typeEffect,1300);
+   return;
+  }
+ }else{
+  charIndex--;
+  if(charIndex<0){
+   deleting=false;
+   wordIndex=(wordIndex+1)%words.length;
+   charIndex=0;
+  }
+ }
+ setTimeout(typeEffect,deleting?40:85);
+}
+typeEffect();
+
+/* SCROLL REVEAL */
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add("show");
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+/* SCROLL PROGRESS */
+window.addEventListener("scroll",()=>{
+ const max=document.documentElement.scrollHeight-innerHeight;
+ document.getElementById("progress").style.width=
+ (max>0?(scrollY/max)*100:0)+"%";
+},{passive:true});
+
+/* PARTICLES */
+const canvas=document.getElementById("particles");
+const ctx=canvas.getContext("2d");
+let particles=[];
+let animationFrame;
+function resize(){
+ canvas.width=innerWidth*devicePixelRatio;
+ canvas.height=innerHeight*devicePixelRatio;
+ ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+ particles=Array.from({length:Math.min(65,Math.floor(innerWidth/17))},()=>({
+  x:Math.random()*innerWidth,
+  y:Math.random()*innerHeight,
+  r:Math.random()*1.5+.3,
+  dx:(Math.random()-.5)*.3,
+  dy:(Math.random()-.5)*.3
+ }));
+}
+function draw(){
+ ctx.clearRect(0,0,innerWidth,innerHeight);
+ particles.forEach(p=>{
+  p.x+=p.dx;p.y+=p.dy;
+  if(p.x<0||p.x>innerWidth)p.dx*=-1;
+  if(p.y<0||p.y>innerHeight)p.dy*=-1;
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+  ctx.fillStyle="rgba(100,195,255,.65)";
+  ctx.fill();
+ });
+ animationFrame=requestAnimationFrame(draw);
+}
+resize();
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+ draw();
+}
+addEventListener("resize",resize);
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden){
+  cancelAnimationFrame(animationFrame);
+ }else if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  cancelAnimationFrame(animationFrame);
+  draw();
+ }
+});
+</script>
+</body>
+</html>
